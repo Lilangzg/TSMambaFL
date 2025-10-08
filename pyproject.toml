@@ -1,0 +1,293 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "TSMambaFL"
+version = "1.0.0"
+dependencies = ["flwr[simulation]>=1.9.0","torch>=2.1.0","torchvision>=0.16.0"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["TSMambaFL"]
+
+[tool.flwr.app]
+publisher = "flwrlabs"
+
+[tool.flwr.app.components]
+serverapp = "TSMambaFL.server_app:app"
+clientapp = "TSMambaFL.client_app:app"
+
+[tool.flwr.app.config.run_config]
+server_strategy  = "fedavg"    
+use_server_init  = false
+aggregation_mode = "global_ln" 
+use_last_step_for_upload = true 
+num_server_rounds     = 30
+fraction_fit          = 1.0
+fraction_evaluate     = 0.0
+min_fit_clients       = 8
+min_evaluate_clients  = 0
+min_available_clients = 8
+model       = "ResMambaTP"
+use_multi_dataset = true
+seq_len = 96
+label_len = 48
+pred_len = 96
+features = "M"
+target     = "OT"
+freq = "h"
+batch_size = 32
+local_epochs = 3
+learning_rate = 1e-4
+lamb = 0.0
+d_model = 256
+d_ff = 256
+d_state = 16
+e_layers = 2
+dropout = 0.1
+use_norm = true
+use_amp = true
+use_gpu = true
+checkpoints = "./checkpoints"
+patience =3
+lradj = "type1"
+run_tag = "WWW"  
+gate_init_bias = -1.0
+select_from = "fit"    
+select_key  = "mse" 
+use_channel_pe = true     
+detach_residual = true   
+local_patch_len = 8       
+local_patch_stride = 0      
+return_aux = true        
+bandloss_enabled = true      
+band_mode = "adaptive"    
+band_frac = 0.15      
+band_widen = 1.4     
+band_conf_thr = 5.0 
+lambda_g_low = 0.45  
+lambda_l_hi  = 1.15   
+use_patch_struct = false
+ps_delta = 48      
+use_ema = true
+ema_decay = 0.999
+use_ema_for_upload = true
+run_seed=42
+
+[tool.flwr.app.config.run_config.data_list]
+"0" = "ETTh1"
+"1" = "ETTh2"
+"2" = "ETTm1"
+"3" = "ETTm2"
+"4" = "custom"   
+"5" = "custom"    
+"6" = "custom"     
+"7" = "custom"   
+
+[tool.flwr.app.config.run_config.root_path_list]
+"0" = "./dataset/ETT-small"
+"1" = "./dataset/ETT-small"
+"2" = "./dataset/ETT-small"
+"3" = "./dataset/ETT-small"
+"4" = "./dataset/exchange_rate"
+"5" = "./dataset/weather"
+"6" = "./dataset/electricity"
+"7" = "./dataset/illness"
+
+[tool.flwr.app.config.run_config.data_path_list]
+"0" = "ETTh1.csv"
+"1" = "ETTh2.csv"
+"2" = "ETTm1.csv"
+"3" = "ETTm2.csv"
+"4" = "exchange_rate.csv"
+"5" = "weather.csv"
+"6" = "electricity.csv"
+"7" = "national_illness.csv"
+
+[tool.flwr.app.config.run_config.seq_len_list]
+"0" = 96
+"1" = 96
+"2" = 96
+"3" = 96
+"4" = 96
+"5" = 96
+"6" = 96
+"7" = 36
+
+[tool.flwr.app.config.run_config.label_len_list]
+"0" = 48
+"1" = 48
+"2" = 48
+"3" = 48
+"4" = 48
+"5" = 48
+"6" = 48
+"7" = 18
+
+[tool.flwr.app.config.run_config.pred_len_list]
+"0" = 96
+"1" = 96
+"2" = 96
+"3" = 96
+"4" = 96
+"5" = 96
+"6" = 96
+"7" = 24
+
+[tool.flwr.app.config.run_config.enc_in_list]
+"0" = 7
+"1" = 7
+"2" = 7
+"3" = 7
+"4" = 8
+"5" = 21
+"6" = 321
+"7" = 7
+
+[tool.flwr.app.config.run_config.dec_in_list]
+"0" = 7
+"1" = 7
+"2" = 7
+"3" = 7
+"4" = 8
+"5" = 21
+"6" = 321
+"7" = 7
+
+[tool.flwr.app.config.run_config.c_out_list]
+"0" = 7
+"1" = 7
+"2" = 7
+"3" = 7
+"4" = 8
+"5" = 21
+"6" = 321
+"7" = 7
+
+[tool.flwr.app.config.run_config.batch_size_list]
+"0" = 32
+"1" = 32
+"2" = 64
+"3" = 64
+"4" = 16
+"5" = 64
+"6" = 16  # electricity
+"7" = 16
+
+[tool.flwr.app.config.run_config.e_layers_list]
+"0" = 2
+"1" = 2
+"2" = 2
+"3" = 2
+"4" = 2
+"5" = 3
+"6" = 3 
+"7" = 2
+
+[tool.flwr.app.config.run_config.d_model_list]
+"0" = 256
+"1" = 256
+"2" = 256
+"3" = 256
+"4" = 256
+"5" = 256
+"6" = 256
+"7" = 256
+
+[tool.flwr.app.config.run_config.d_ff_list]
+"0" = 256
+"1" = 256
+"2" = 256
+"3" = 256
+"4" = 128
+"5" = 512
+"6" = 512
+"7" = 256
+
+[tool.flwr.app.config.run_config.d_state_list]
+"0" = 16
+"1" = 16
+"2" = 16
+"3" = 16
+"4" = 16
+"5" = 16
+"6" = 16
+"7" = 16
+
+[tool.flwr.app.config.run_config.learning_rate_list]
+"0" = 0.00007
+"1" = 0.00004 
+"2" = 0.00005 
+"3" = 0.00005 
+"4" = 0.0001
+"5" = 0.00005 
+"6" = 0.001 
+"7" = 0.0001
+
+[tool.flwr.app.config.run_config.lamb_list]
+"0" = 0.001
+"1" = 0.001
+"2" = 0.001
+"3" = 0.001
+"4" = 0.02
+"5" = 0.0001
+"6" = 0.001
+"7" = 0.001
+
+[tool.flwr.app.config.run_config.freq_list]
+"0" = "h"
+"1" = "h"
+"2" = "t" 
+"3" = "t"  
+"4" = "d"  
+"5" = "t"
+"6" = "h" 
+"7" = "w" 
+
+[tool.flwr.app.config.run_config.lambda_g_low_list]
+"0" = 0.90
+"1" = 1.05  
+"2" = 0.5 
+"3" = 0.5 
+"4" = 1.6  
+"5" = 0.33  
+"6" = 0.7   
+"7" = 1.2 
+
+[tool.flwr.app.config.run_config.lambda_l_hi_list]
+"0" = 0.70 
+"1" = 0.55  
+"2" = 1.25
+"3" = 1.25 
+"4" = 0.25
+"5" = 1.75 
+"6" = 1.0 
+"7" = 0.35
+
+[tool.flwr.app.config.run_config.gate_init_bias_list]
+"0" = -1.7
+"1" = -2.1
+"2" = -0.3
+"3" = -0.3
+"4" = -3.5
+"5" = -0.1
+"6" = -1.0
+"7" = -2.2
+
+[tool.flwr.app.config.run_config.local_patch_len_list]
+"0" = 8
+"1" = 8
+"2" = 6
+"3" = 6
+"4" = 4
+"5" = 4
+"6" = 8
+"7" = 4
+
+[tool.flwr.federations]
+default = "local-sim"
+
+[tool.flwr.federations.local-sim]
+options.num-supernodes = 8
+options.backend.client-resources.num-cpus = 4
+options.backend.client-resources.num-gpus = 0.5
